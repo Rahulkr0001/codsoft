@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rahul Kumar | Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fc466b, #3f5efb);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      color: #ffeb3b;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      color: #fff;
+      margin-left: 25px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffeb3b;
+    }
+
+    /* Hero / Intro Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+      background: linear-gradient(135deg, #3f5efb, #fc466b);
+      background-attachment: fixed;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      color: #fff;
+      margin-bottom: 10px;
+      animation: fadeIn 2s ease;
+    }
+
+    .hero .typing {
+      color: #ffeb3b;
+      font-size: 1.2rem;
+      font-weight: 600;
+      height: 30px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    section {
+      padding: 100px 50px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      color: #ffeb3b;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    /* About */
+    .about img {
+      width: 160px;
+      border-radius: 50%;
+      border: 4px solid #ffeb3b;
+      margin-top: 20px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .about p {
+      margin-top: 20px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+      color: #f8f8f8;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .skill-card {
+      background: rgba(255,255,255,0.1);
+      padding: 15px 25px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* Projects */
+    .projects-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .project {
+      background: rgba(255,255,255,0.1);
+      border-radius: 20px;
+      overflow: hidden;
+      width: 300px;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    }
+
+    .project:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 30px rgba(255,235,59,0.6);
+    }
+
+    .project img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .project h3 {
+      color: #ffeb3b;
+      margin-top: 10px;
+    }
+
+    .project p {
+      padding: 10px 20px 20px;
+      color: #eee;
+      font-size: 0.9rem;
+    }
+
+    /* Resume */
+    .resume a {
+      display: inline-block;
+      background: #ffeb3b;
+      color: #000;
+      padding: 10px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      transition: transform 0.3s, background 0.3s;
+      font-weight: 600;
+    }
+
+    .resume a:hover {
+      transform: scale(1.05);
+      background: #fff176;
+    }
+
+    /* Contact */
+    .contact p {
+      margin: 10px 0;
+      font-size: 1rem;
+      color: #fff;
+    }
+
+    footer {
+      background: rgba(0,0,0,0.3);
+      text-align: center;
+      padding: 20px;
+      color: #ffeb3b;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+      nav {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Rahul Kumar</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h2>Hi, I'm Rahul Kumar 👋</h2>
+    <div class="typing"></div>
+  </div>
+
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <img src="RAHUL PIC.jpg" alt="My Photo">
+    <p>I'm a passionate Front-End Developer and Designer dedicated to creating beautiful, responsive, and user-friendly web experiences. I love working with HTML, CSS, JavaScript, and modern frameworks to bring ideas to life!</p>
+  </section>
+
+  <section id="skills" class="skills">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">HTML</div>
+      <div class="skill-card">CSS</div>
+      <div class="skill-card">JavaScript</div>
+      <div class="skill-card">React</div>
+      <div class="skill-card">Bootstrap</div>
+      <div class="skill-card">Python</div>
+      <div class="skill-card">UI/UX Design</div>
+      <div class="skill-card">Git & GitHub</div>
+    </div>
+  </section>
+
+  <section id="projects" class="projects">
+    <h2>Projects</h2>
+    <div class="projects-container">
+      <div class="project">
+        <img src="portfolio image1.png" alt="Project 1">
+        <h3>Portfolio Website</h3>
+        <p>A dynamic and responsive portfolio built using HTML, CSS, and JS animations.</p>
+      </div>
+      <div class="project">
+        <img src="weather image 2.jpg" alt="Project 2">
+        <h3>Weather App</h3>
+        <p>An interactive weather app showing real-time data using API integration.</p>
+      </div>
+      <div class="project">
+        <img src="task tracker image3.webp" alt="Project 3">
+        <h3>Task Tracker</h3>
+        <p>A simple task management web app with local storage support.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="resume" class="resume">
+    <h2>Resume</h2>
+    <p>Download my resume below to explore my experience and skills:</p>
+    <a href="resume.pdf" download>📄 Download Resume</a>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <p>Email: rahulsinghrajput1025@.com</p>
+    <p>Phone: +91 7488177728</p>
+    <p>Location: Greater Noida ,India</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Rahul Kumar | Designed with 💛 & Code</p>
+  </footer>
+
+  <!-- ---------- JavaScript Animations ---------- -->
+  <script>
+    // Typing animation
+    const text = ["Front-End Developer", "UI/UX Designer", "Web Enthusiast", "Creative Coder"];
+    let index = 0, charIndex = 0;
+    const typingEl = document.querySelector(".typing");
+
+    function type() {
+      if (charIndex < text[index].length) {
+        typingEl.textContent += text[index].charAt(charIndex);
+        charIndex++;
+        setTimeout(type, 100);
+      } else {
+        setTimeout(erase, 1500);
+      }
+    }
+
+    function erase() {
+      if (charIndex > 0) {
+        typingEl.textContent = text[index].substring(0, charIndex - 1);
+        charIndex--;
+        setTimeout(erase, 60);
+      } else {
+        index = (index + 1) % text.length;
+        setTimeout(type, 300);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", type);
+
+    // Scroll animation
+    const sections = document.querySelectorAll("section");
+    window.addEventListener("scroll", () => {
+      const trigger = window.innerHeight * 0.8;
+      sections.forEach(section => {
+        const top = section.getBoundingClientRect().top;
+        if (top < trigger) section.classList.add("visible");
+      });
+    });
+  </script>
+
+</body>
+</html>
